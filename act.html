@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        body {
+            text-align: center;
+            font-family: cursive;
+
+        }
+
+        #dice {
+            font-size: 259px;
+            width: 320px;
+            height: 320px;
+            margin: 50px auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 3px solid midnightblue;
+            border-radius: 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000px;
+            background: rgb(82, 82, 90);
+
+            cursor: pointer;
+        }
+
+        #dice:hover {
+            background: rgb(152, 152, 152);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>click on the dice</h1>
+
+    <div id="dice" onclick="startstop()"></div>
+
+    <script>
+
+        var dice;
+        var dices = ['&#9856;', '&#9857;', '&#9858;', '&#9859;', '&#9860;', ' &#9861;'];
+        var stopped = true;
+        var t;
+
+        function change() {
+            var random = Math.floor(Math.random() * 6)
+            dice.innerHTML = dices[random]
+        }
+
+        function startstop() {
+
+            if (stopped) {
+                stopped = false;
+                t = setInterval(change, 25);
+            }
+            else {
+                clearInterval(t);
+                stopped = true
+            }
+
+
+        }
+
+        window.onload = function () {
+            dice = document.getElementById("dice")
+            startstop();
+        }
+    </script>
+</body>
+
+</html>
